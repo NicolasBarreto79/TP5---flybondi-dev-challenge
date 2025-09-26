@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flybondi · ¿A dónde me puedo ir con $800?</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="container">
+      <img src="https://flybondi.com/assets/images/logo.svg" alt="Flybondi" class="logo" />
+      <h1>Veamos a dónde podés viajar con tu presupuesto</h1>
+      <p class="subtitle">Elegí tu presupuesto y cuántas personas viajan. ¡Listo!</p>
+    </header>
+
+    <main class="container">
+      <section class="controls" aria-label="Controles de búsqueda">
+        <div class="control">
+          <label for="budget">Presupuesto total (ida y vuelta)</label>
+          <div class="inline">
+            <input type="range" id="budget" min="200" max="2000" step="50" value="800" />
+            <output id="budgetOut">$800</output>
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="passengers">Personas</label>
+          <select id="passengers" aria-label="Cantidad de pasajeros">
+            <option value="1" selected>1 (solo yo)</option>
+            <option value="2">2 (+1 acompañante)</option>
+            <option value="3">3 (yo + 2)</option>
+            <option value="4">4 (yo + 3)</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="origin">Origen</label>
+          <select id="origin">
+            <option value="">Cualquiera</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <button id="searchBtn" class="primary">Encontrar viajes</button>
+        </div>
+      </section>
+
+      <section id="summary" class="summary" aria-live="polite"></section>
+
+      <section id="results" class="grid" aria-label="Resultados"></section>
+    </main>
+
+    <footer class="container foot">
+      <small>Hecho con VanillaJS para el challenge de Flybondi · Accesible y rápido</small>
+    </footer>
+
+    <template id="cardTmpl">
+      <article class="card" tabindex="0">
+        <div class="card-head">
+          <h3 class="title"></h3>
+          <div class="price"></div>
+        </div>
+        <ul class="meta"></ul>
+        <details>
+          <summary>Ver detalles</summary>
+          <div class="details"></div>
+        </details>
+      </article>
+    </template>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>

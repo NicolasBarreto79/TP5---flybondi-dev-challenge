@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+:root{
+  --bg:#0b1020;
+  --fg:#f6f7fb;
+  --muted:#c9ccda;
+  --brand:#ffc400;
+  --card:#131a33;
+  --card2:#0f162c;
+  --ok:#18a558;
+}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial}
+.container{max-width:1100px;margin:auto;padding:24px}
+.logo{height:36px;vertical-align:middle;margin-right:8px}
+header h1{margin:.5rem 0 0;font-size:clamp(1.1rem,3.8vw,2rem)}
+.subtitle{margin:.25rem 0 0;color:var(--muted)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px;background:var(--card2);padding:16px;border-radius:16px}
+.control label{display:block;margin-bottom:6px;color:var(--muted)}
+.inline{display:flex;align-items:center;gap:12px}
+#budgetOut{min-width:80px;display:inline-block;font-weight:700}
+select,input,button{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #223;background:#0b1328;color:var(--fg)}
+button.primary{background:var(--brand);color:#1a1200;font-weight:700;border:none;cursor:pointer}
+button.primary:hover{filter:brightness(1.05)}
+.summary{margin:18px 0 8px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,var(--card),#0d1430);padding:16px;border-radius:16px;border:1px solid #1e2a55;outline:none}
+.card:focus{box-shadow:0 0 0 3px #3a4fbf}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.title{margin:0;font-size:1.1rem}
+.price{font-weight:800;font-size:1.1rem;color:#0b1020;background:var(--brand);padding:4px 10px;border-radius:999px}
+.meta{list-style:none;margin:0;padding:0;display:grid;gap:4px;color:var(--muted)}
+.meta li{display:flex;justify-content:space-between;gap:8px}
+.meta .key{opacity:.7}
+details{margin-top:8px}
+.foot{opacity:.7}
+@media (prefers-reduced-motion:no-preference){
+  .card{transition:transform .15s ease}
+  .card:hover{transform:translateY(-2px)}
+}
